@@ -1,0 +1,592 @@
+<!doctype html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sistema de Denuncias - Estado e Instituciones</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="gestion.js"></script>
+</head>
+<body>
+<header>
+  <span class="logo">Estado &amp; Instituciones</span>
+  
+  <!-- Menú hamburguesa para móviles -->
+  <label for="menu-toggle" class="menu-button">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+  <input type="checkbox" id="menu-toggle">
+  
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="colegios.html">Colegios</a>
+    <a href="comisarias.html">Comisarías</a>
+    <a href="migraciones.html">Migraciones</a>
+    <a href="ministerios_municipalidades.html">Ministerios</a>
+    
+    <!-- Menú desplegable para Servicios -->
+    <div class="dropdown">
+      <button class="dropdown-btn">Servicios ▼</button>
+      <div class="dropdown-content">
+        <a href="servicios.html">Servicios Generales</a>
+        <a href="calculadora.html">Calculadora</a>
+        <a href="turnos.html" aria-current="page">Sistema de Turnos</a>
+        <a href="denuncias.html" aria-current="page">Denuncias</a>
+      </div>
+    </div>
+    
+    <!-- Menú desplegable para Información -->
+    <div class="dropdown">
+      <button class="dropdown-btn">Información ▼</button>
+      <div class="dropdown-content">
+        <a href="noticias.html">Noticias</a>
+        <a href="estadisticas.html">Estadísticas</a>
+        <a href="estadisticas-avanzadas.html">Estadísticas Av.</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+  <main class="container">
+    <section class="section">
+      <h2 class="animated-slide">Sistema de Gestión de Denuncias</h2>
+      <p>Registro y seguimiento de denuncias ciudadanas. Demostración de estructuras repetitivas y manipulación del DOM.</p>
+
+      <!-- Formulario de denuncia -->
+      <div class="card">
+        <h3>Registrar Nueva Denuncia</h3>
+        <form id="formDenuncia">
+          <label class="required">Tipo de Denuncia:</label>
+          <select id="tipoDenuncia" required>
+            <option value="">-- Seleccionar --</option>
+            <option value="corrupcion">Corrupción</option>
+            <option value="maltrato">Maltrato institucional</option>
+            <option value="negligencia">Negligencia en servicio</option>
+            <option value="discriminacion">Discriminación</option>
+            <option value="otros">Otros</option>
+          </select>
+
+          <label class="required">Institución Involucrada:</label>
+          <select id="institucionDenuncia" required>
+            <option value="">-- Seleccionar --</option>
+            <option value="migraciones">Migraciones</option>
+            <option value="policia">Policía Nacional</option>
+            <option value="municipalidad">Municipalidad</option>
+            <option value="ministerio">Ministerio</option>
+            <option value="colegio">Colegio Profesional</option>
+          </select>
+
+          <label class="required">Descripción detallada:</label>
+          <textarea id="descripcion" required placeholder="Describa los hechos en detalle..." rows="4"></textarea>
+
+          <label class="required">Fecha de los hechos:</label>
+          <input type="date" id="fechaHechos" required>
+
+          <label>Evidencia (archivos):</label>
+          <input type="file" id="evidencia" multiple accept=".jpg,.png,.pdf,.doc">
+
+          <label>¿Desea permanecer anónimo?</label>
+          <input type="checkbox" id="anonimo">
+
+          <div id="datosDenunciante">
+            <label class="required">Nombre completo:</label>
+            <input type="text" id="nombreDenunciante">
+
+            <label class="required">DNI:</label>
+            <input type="text" id="dniDenunciante" pattern="[0-9]{8}">
+
+            <label class="required">Teléfono:</label>
+            <input type="tel" id="telefono">
+          </div>
+
+          <button type="button" id="btnRegistrarDenuncia">Registrar Denuncia</button>
+          <button type="button" id="btnLimpiarDenuncia">Limpiar Formulario</button>
+        </form>
+      </div>
+
+      <!-- Lista de denuncias registradas -->
+      <div class="card">
+        <h3>Denuncias Registradas</h3>
+        <div class="chart-container">
+          <div id="filtrosDenuncias" class="grid-two">
+            <div>
+              <label>Filtrar por tipo:</label>
+              <select id="filtroTipo">
+                <option value="">Todos los tipos</option>
+                <option value="corrupcion">Corrupción</option>
+                <option value="maltrato">Maltrato</option>
+                <option value="negligencia">Negligencia</option>
+                <option value="discriminacion">Discriminación</option>
+              </select>
+            </div>
+            <div>
+              <label>Filtrar por estado:</label>
+              <select id="filtroEstado">
+                <option value="">Todos los estados</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="investigacion">En investigación</option>
+                <option value="resuelta">Resuelta</option>
+              </select>
+            </div>
+          </div>
+          
+          <div id="listaDenuncias">
+            <p id="mensajeSinDenuncias">No hay denuncias registradas</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ejemplos de estructuras repetitivas -->
+      <div class="card">
+        <h3>Conteo de denuncias</h3>
+        <div class="grid-two">
+          <div>
+            <h4>Por tipo</h4>               <!--For -->
+            <button type="button" id="btnEjemploFor">Por tipo</button>
+            <div id="resultadoFor"></div>
+          </div>
+          <div>
+            <h4>Por institucion</h4>        <!--While -->
+            <button type="button" id="btnEjemploWhile">Por Institucion</button>
+            <div id="resultadoWhile"></div>
+          </div>
+        </div>
+        <div style="margin-top: 15px;">
+          <h4>Denuncias pendientes</h4>     <!--array -->
+          <button type="button" id="btnEjemploForEach">Pendientes</button>
+          <div id="resultadoForEach"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- MEJORAS: Sistema de Denuncias con Operaciones -->
+
+    <section class="section">
+      <h2 class="animated-slide">Operaciones Avanzadas en Denuncias</h2>
+
+      <!-- Estadísticas en Tiempo Real -->
+      <div class="card">
+        <h3>📈 Estadísticas de Denuncias</h3>
+        <div id="estadisticasDenuncias" class="grid">
+          <!-- Se llenará con JavaScript -->
+        </div>
+      </div>
+
+      <!-- Operaciones Masivas CRUD -->
+      <div class="card">
+        <h3>🔄 Operaciones Masivas</h3>
+        <div class="grid-two">
+          <div>
+            <h4>Filtrar y Ordenar Denuncias</h4>
+            <select id="filtroAvanzado">
+              <option value="todas">Todas las Denuncias</option>
+              <option value="pendiente">Solo Pendientes</option>
+              <option value="investigacion">En Investigación</option>
+              <option value="resuelta">Resueltas</option>
+            </select>
+            <select id="ordenAvanzado" style="margin-top:5px;">
+              <option value="fecha">Ordenar por Fecha</option>
+              <option value="tipo">Ordenar por Tipo</option>
+              <option value="institucion">Ordenar por Institución</option>
+            </select>
+            <button type="button" id="btnAplicarFiltros" style="margin-top:10px; width:100%;">Aplicar Filtros</button>
+          </div>
+          <div>
+            <h4>Operaciones por Lotes</h4>
+            <button type="button" id="btnExportarDenuncias" class="btn-like" style="width:100%; margin-bottom:5px;">
+              📤 Exportar Denuncias
+            </button>
+            <button type="button" id="btnMarcarTodasInvestigacion" class="btn-like" style="width:100%; margin-bottom:5px;">
+              🔄 Marcar Todas como Investigación
+            </button>
+            <button type="button" id="btnGenerarReporte" class="btn-like" style="width:100%;">
+              📊 Generar Reporte Estadístico
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ejemplos Avanzados de Estructuras de Datos -->
+      <div class="card">
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          inicializarMejorasDenuncias();
+      });
+
+      // ARREGLO BIDIMENSIONAL para estadísticas
+      const matrizEstadisticas = [
+        ['Tipo', 'Pendientes', 'Investigación', 'Resueltas', 'Total'],
+        ['Corrupción', 0, 0, 0, 0],
+        ['Maltrato', 0, 0, 0, 0],
+        ['Negligencia', 0, 0, 0, 0],
+        ['Discriminación', 0, 0, 0, 0],
+        ['Otros', 0, 0, 0, 0]
+      ];
+
+      // VECTOR de objetos complejos
+      const vectorDenunciasComplejo = [];
+
+      function inicializarMejorasDenuncias() {
+          actualizarEstadisticasDenuncias();
+          
+          // Event listeners para nuevas funcionalidades
+          document.getElementById('btnAplicarFiltros').addEventListener('click', aplicarFiltrosAvanzados);
+          document.getElementById('btnExportarDenuncias').addEventListener('click', exportarDenuncias);
+          document.getElementById('btnMarcarTodasInvestigacion').addEventListener('click', marcarTodasInvestigacion);
+          document.getElementById('btnGenerarReporte').addEventListener('click', generarReporteEstadistico);
+          
+          // Ejemplos de estructuras de datos
+          document.getElementById('btnEjemploMatriz').addEventListener('click', ejemploMatrizBidimensional);
+          document.getElementById('btnEjemploVector').addEventListener('click', ejemploVectorObjetos);
+          document.getElementById('btnEjemploObjetos').addEventListener('click', ejemploObjetosAnidados);
+      }
+
+      function actualizarEstadisticasDenuncias() {
+          const estadisticas = document.getElementById('estadisticasDenuncias');
+          const denuncias = window.denuncias || [];
+          
+          const total = denuncias.length;
+          const pendientes = denuncias.filter(d => d.estado === 'pendiente').length;
+          const investigacion = denuncias.filter(d => d.estado === 'investigacion').length;
+          const resueltas = denuncias.filter(d => d.estado === 'resuelta').length;
+          
+          // Actualizar matriz bidimensional
+          actualizarMatrizEstadisticas(denuncias);
+
+          estadisticas.innerHTML = `
+            <div class="card">
+                <h4>📋 Resumen General</h4>
+                <p><strong>Total Denuncias:</strong> ${total}</p>
+                <p><strong>Pendientes:</strong> ${pendientes}</p>
+                <p><strong>En Investigación:</strong> ${investigacion}</p>
+                <p><strong>Resueltas:</strong> ${resueltas}</p>
+            </div>
+            <div class="card">
+                <h4>📊 Por Estado</h4>
+                <div class="chart-bar">
+                    <span>Pendientes</span>
+                    <div class="bar" style="width: ${total > 0 ? (pendientes/total)*100 : 0}%"></div>
+                    <span>${pendientes}</span>
+                </div>
+                <div class="chart-bar">
+                    <span>Investigación</span>
+                    <div class="bar" style="width: ${total > 0 ? (investigacion/total)*100 : 0}%"></div>
+                    <span>${investigacion}</span>
+                </div>
+                <div class="chart-bar">
+                    <span>Resueltas</span>
+                    <div class="bar" style="width: ${total > 0 ? (resueltas/total)*100 : 0}%"></div>
+                    <span>${resueltas}</span>
+                </div>
+            </div>
+            <div class="card">
+                <h4>🎯 Eficiencia</h4>
+                <p><strong>Tasa de Resolución:</strong> ${total > 0 ? ((resueltas/total)*100).toFixed(1) : 0}%</p>
+                <p><strong>Promedio por Día:</strong> ${calcularPromedioDiario(denuncias)}</p>
+                <p><strong>Tiempo Promedio:</strong> ${calcularTiempoPromedio(denuncias)} días</p>
+            </div>
+          `;
+      }
+
+      function actualizarMatrizEstadisticas(denuncias) {
+          // Reiniciar matriz
+          for(let i = 1; i < matrizEstadisticas.length; i++) {
+              for(let j = 1; j < matrizEstadisticas[i].length; j++) {
+                  matrizEstadisticas[i][j] = 0;
+              }
+          }
+
+          // Llenar matriz con datos reales
+          denuncias.forEach(denuncia => {
+              const tipoIndex = matrizEstadisticas.findIndex(row => row[0] === denuncia.tipo);
+              if (tipoIndex !== -1) {
+                  const estadoIndex = 
+                      denuncia.estado === 'pendiente' ? 1 :
+                      denuncia.estado === 'investigacion' ? 2 : 3;
+                  
+                  matrizEstadisticas[tipoIndex][estadoIndex]++;
+                  matrizEstadisticas[tipoIndex][4]++; // Total
+              }
+          });
+      }
+
+      function aplicarFiltrosAvanzados() {
+          const filtro = document.getElementById('filtroAvanzado').value;
+          const orden = document.getElementById('ordenAvanzado').value;
+          
+          let denunciasFiltradas = [...window.denuncias];
+          
+          // Aplicar filtro
+          if (filtro !== 'todas') {
+              denunciasFiltradas = denunciasFiltradas.filter(d => d.estado === filtro);
+          }
+          
+          // Aplicar ordenamiento
+          denunciasFiltradas.sort((a, b) => {
+              switch(orden) {
+                  case 'fecha':
+                      return new Date(b.fechaRegistro) - new Date(a.fechaRegistro);
+                  case 'tipo':
+                      return a.tipo.localeCompare(b.tipo);
+                  case 'institucion':
+                      return a.institucion.localeCompare(b.institucion);
+                  default:
+                      return 0;
+              }
+          });
+          
+          // Actualizar visualización
+          mostrarDenunciasFiltradas(denunciasFiltradas);
+      }
+
+      function mostrarDenunciasFiltradas(denuncias) {
+          const lista = document.getElementById('listaDenuncias');
+          if (!lista) return;
+          
+          if (denuncias.length === 0) {
+              lista.innerHTML = '<p>No hay denuncias que coincidan con los filtros</p>';
+              return;
+          }
+          
+          let html = '<table><tr><th>Número</th><th>Tipo</th><th>Institución</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr>';
+          
+          denuncias.forEach(d => {
+              html += `<tr>
+                  <td>${d.numero}</td>
+                  <td>${capitalizar(d.tipo)}</td>
+                  <td>${capitalizar(d.institucion)}</td>
+                  <td>${capitalizar(d.estado)}</td>
+                  <td>${d.fechaRegistro}</td>
+                  <td>
+                      <button onclick="verDenuncia(${d.id})" class="btn-like">👁️</button>
+                      <button onclick="cambiarEstado(${d.id})" class="btn-like">🔄</button>
+                  </td>
+              </tr>`;
+          });
+          
+          lista.innerHTML = html + '</table>';
+      }
+
+      function exportarDenuncias() {
+          const denuncias = window.denuncias || [];
+          let csv = 'Número,Tipo,Institución,Descripción,Estado,Fecha Registro\n';
+          
+          denuncias.forEach(d => {
+              csv += `"${d.numero}","${d.tipo}","${d.institucion}","${d.descripcion}","${d.estado}","${d.fechaRegistro}"\n`;
+          });
+          
+          const blob = new Blob([csv], { type: 'text/csv' });
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `denuncias_${new Date().toISOString().split('T')[0]}.csv`;
+          a.click();
+          
+          alert('✅ Denuncias exportadas exitosamente');
+      }
+
+      function marcarTodasInvestigacion() {
+          if (confirm('¿Marcar todas las denuncias pendientes como "En Investigación"?')) {
+              window.denuncias.forEach(d => {
+                  if (d.estado === 'pendiente') {
+                      d.estado = 'investigacion';
+                  }
+              });
+              mostrarDenuncias();
+              actualizarEstadisticasDenuncias();
+              alert('✅ Todas las denuncias pendientes marcadas como en investigación');
+          }
+      }
+
+      function generarReporteEstadistico() {
+          const denuncias = window.denuncias || [];
+          let reporte = 'REPORTE ESTADÍSTICO DE DENUNCIAS\n';
+          reporte += `Generado: ${new Date().toLocaleString()}\n\n`;
+          
+          reporte += 'MATRIZ DE ESTADÍSTICAS:\n';
+          matrizEstadisticas.forEach(fila => {
+              reporte += fila.join('\t') + '\n';
+          });
+          
+          reporte += '\nRESUMEN POR INSTITUCIÓN:\n';
+          const porInstitucion = {};
+          denuncias.forEach(d => {
+              porInstitucion[d.institucion] = (porInstitucion[d.institucion] || 0) + 1;
+          });
+          
+          Object.keys(porInstitucion).forEach(inst => {
+              reporte += `- ${capitalizar(inst)}: ${porInstitucion[inst]} denuncias\n`;
+          });
+          
+          console.log(reporte);
+          alert('📊 Reporte estadístico generado en consola');
+      }
+
+      // EJEMPLOS DE ESTRUCTURAS DE DATOS
+      function ejemploMatrizBidimensional() {
+          const resultado = document.getElementById('resultadoMatriz');
+          let html = '<h5>Matriz Bidimensional - Estadísticas por Tipo</h5>';
+          html += '<table style="width:100%; font-size:0.9em;">';
+          
+          matrizEstadisticas.forEach((fila, index) => {
+              html += '<tr>';
+              fila.forEach((celda, celdaIndex) => {
+                  const estilo = index === 0 ? 'font-weight:bold; background:#f0f0f0;' : '';
+                  html += `<td style="padding:5px; border:1px solid #ddd; ${estilo}">${celda}</td>`;
+              });
+              html += '</tr>';
+          });
+          
+          html += '</table>';
+          resultado.innerHTML = html;
+      }
+
+      function ejemploVectorObjetos() {
+          const resultado = document.getElementById('resultadoVector');
+          const denuncias = window.denuncias || [];
+          
+          // Crear vector de objetos complejos
+          const vectorComplejo = denuncias.map(d => ({
+              id: d.id,
+              metadata: {
+                  numero: d.numero,
+                  fechaCreacion: d.fechaRegistro,
+                  prioridad: calcularPrioridad(d),
+                  categoria: d.tipo.toUpperCase()
+              },
+              contenido: {
+                  descripcion: d.descripcion.substring(0, 50) + '...',
+                  institucion: d.institucion,
+                  estadoActual: d.estado
+              },
+              estadisticas: {
+                  diasDesdeCreacion: calcularDiasDesde(d.fechaRegistro),
+                  esUrgente: d.tipo === 'corrupcion' || d.tipo === 'maltrato'
+              }
+          }));
+          
+          let html = '<h5>Vector de Objetos Complejos</h5>';
+          html += `<p><strong>Total objetos:</strong> ${vectorComplejo.length}</p>`;
+          html += '<div style="max-height:200px; overflow-y:auto;">';
+          
+          vectorComplejo.slice(0, 3).forEach(obj => {
+              html += `<div style="margin:5px 0; padding:5px; background:#e9ecef; border-radius:3px;">
+                  <strong>${obj.metadata.numero}</strong> - ${obj.contenido.descripcion}<br>
+                  <small>Prioridad: ${obj.metadata.prioridad} | Días: ${obj.estadisticas.diasDesdeCreacion}</small>
+              </div>`;
+          });
+          
+          if (vectorComplejo.length > 3) {
+              html += `<p><em>... y ${vectorComplejo.length - 3} objetos más</em></p>`;
+          }
+          
+          html += '</div>';
+          resultado.innerHTML = html;
+      }
+
+      function ejemploObjetosAnidados() {
+          const resultado = document.getElementById('resultadoObjetos');
+          const denuncias = window.denuncias || [];
+          
+          // Objeto anidado complejo
+          const sistemaDenuncias = {
+              configuracion: {
+                  version: '1.0',
+                  fechaActualizacion: new Date().toISOString(),
+                  parametros: {
+                      maxDenunciasPorUsuario: 5,
+                      diasRetencion: 365,
+                      notificacionesActivas: true
+                  }
+              },
+              datos: {
+                  totalRegistros: denuncias.length,
+                  resumen: {
+                      porEstado: denuncias.reduce((acc, d) => {
+                          acc[d.estado] = (acc[d.estado] || 0) + 1;
+                          return acc;
+                      }, {}),
+                      porInstitucion: denuncias.reduce((acc, d) => {
+                          acc[d.institucion] = (acc[d.institucion] || 0) + 1;
+                          return acc;
+                      }, {}),
+                      porTipo: denuncias.reduce((acc, d) => {
+                          acc[d.tipo] = (acc[d.tipo] || 0) + 1;
+                          return acc;
+                      }, {})
+                  },
+                  estadisticasAvanzadas: {
+                      tasaResolucion: denuncias.length > 0 ? 
+                          (denuncias.filter(d => d.estado === 'resuelta').length / denuncias.length * 100).toFixed(1) : 0,
+                      tiempoPromedio: calcularTiempoPromedio(denuncias),
+                      denunciasRecientes: denuncias.filter(d => 
+                          calcularDiasDesde(d.fechaRegistro) <= 7
+                      ).length
+                  }
+              },
+              operaciones: {
+                  ultimaActualizacion: new Date().toLocaleString(),
+                  totalOperaciones: denuncias.length * 2, // Estimado
+                  operacionesDisponibles: ['INSERTAR', 'BUSCAR', 'EDITAR', 'ELIMINAR', 'MOSTRAR', 'ORDENAR']
+              }
+          };
+          
+          let html = '<h5>Objeto Anidado Complejo - Sistema de Denuncias</h5>';
+          html += `<pre style="background:#f8f9fa; padding:10px; border-radius:5px; font-size:0.8em; max-height:300px; overflow-y:auto;">${JSON.stringify(sistemaDenuncias, null, 2)}</pre>`;
+          resultado.innerHTML = html;
+      }
+
+      // FUNCIONES AUXILIARES
+      function calcularPromedioDiario(denuncias) {
+          if (denuncias.length === 0) return '0';
+          const primeraFecha = new Date(Math.min(...denuncias.map(d => new Date(d.fechaRegistro))));
+          const diasTranscurridos = Math.max(1, (new Date() - primeraFecha) / (1000 * 60 * 60 * 24));
+          return (denuncias.length / diasTranscurridos).toFixed(1);
+      }
+
+      function calcularTiempoPromedio(denuncias) {
+          const resueltas = denuncias.filter(d => d.estado === 'resuelta');
+          if (resueltas.length === 0) return 'N/A';
+          // Simulación - en un sistema real calcularías con fechas reales
+          return '15';
+      }
+
+      function calcularPrioridad(denuncia) {
+          const prioridades = {
+              'corrupcion': 'ALTA',
+              'maltrato': 'ALTA', 
+              'negligencia': 'MEDIA',
+              'discriminacion': 'MEDIA',
+              'otros': 'BAJA'
+          };
+          return prioridades[denuncia.tipo] || 'BAJA';
+      }
+
+      function calcularDiasDesde(fecha) {
+          return Math.floor((new Date() - new Date(fecha)) / (1000 * 60 * 60 * 24));
+      }
+
+      // Sobrescribir funciones existentes para actualizar estadísticas
+      const originalRegistrarDenuncia = window.registrarDenuncia;
+      window.registrarDenuncia = function() {
+          originalRegistrarDenuncia();
+          actualizarEstadisticasDenuncias();
+      };
+
+      const originalCambiarEstado = window.cambiarEstado;
+      window.cambiarEstado = function(id) {
+          originalCambiarEstado(id);
+          actualizarEstadisticasDenuncias();
+      };
+    </script>  
+    
+  <footer>
+    <p>Sistema de Denuncias - Estado Peruano</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

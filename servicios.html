@@ -1,0 +1,326 @@
+<!doctype html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Servicios</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="gestion.js"></script>
+</head>
+<body>
+<header>
+  <span class="logo">Estado &amp; Instituciones</span>
+  
+  <!-- Menú hamburguesa para móviles -->
+  <label for="menu-toggle" class="menu-button">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+  <input type="checkbox" id="menu-toggle">
+  
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="colegios.html">Colegios</a>
+    <a href="comisarias.html">Comisarías</a>
+    <a href="migraciones.html">Migraciones</a>
+    <a href="ministerios_municipalidades.html">Ministerios</a>
+    
+    <!-- Menú desplegable para Servicios -->
+    <div class="dropdown">
+      <button class="dropdown-btn">Servicios ▼</button>
+      <div class="dropdown-content">
+        <a href="servicios.html" aria-current="page">Servicios Generales</a>
+        <a href="calculadora.html">Calculadora</a>
+        <a href="turnos.html" aria-current="page">Sistema de Turnos</a>
+        <a href="denuncias.html">Denuncias</a>
+      </div>
+    </div>
+    
+    <!-- Menú desplegable para Información -->
+    <div class="dropdown">
+      <button class="dropdown-btn">Información ▼</button>
+      <div class="dropdown-content">
+        <a href="noticias.html">Noticias</a>
+        <a href="estadisticas.html">Estadísticas</a>
+        <a href="estadisticas-avanzadas.html">Estadísticas Av.</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+  <main class="container">
+    <section class="section">
+      <h2 class="animated-slide">Servicios al Ciudadano</h2>
+      <p>Galería de folletos informativos sobre servicios públicos como serenazgo, migraciones y salud.</p>
+      
+      <!-- Galería con Flexbox -->
+      <div class="gallery-flex">
+        <div class="item"><img src="img/serenazgo.jpg" alt="Serenazgo" class="rotate-10"></div>
+        <div class="item"><img src="img/migraciones.jpg" alt="Migraciones" class="rotate-10"></div>
+        <div class="item"><img src="img/salud.png" alt="Ministerio de Salud" class="rotate-10"></div>
+        <div class="item"><img src="img/educacion.jpg" alt="Ministerio de Educación" class="rotate-10"></div>
+        <div class="item"><img src="img/municipalidad.jpg" alt="Municipalidad" class="rotate-10"></div>
+        <div class="item"><img src="img/reniec.jpg" alt="RENIEC" class="rotate-10"></div>
+        <div class="item"><img src="img/defensoria.jpg" alt="Defensoría del Pueblo" class="rotate-10"></div>
+        <div class="item"><img src="img/ministerio_interior.jpg" alt="Ministerio del Interior" class="rotate-10"></div>
+        <div class="item"><img src="img/osinergmin.jpg" alt="OSINERGMIN" class="rotate-10"></div>
+      </div>
+    </section>
+  </main>
+
+
+    <!-- NUEVO SISTEMA: Gestión de Proveedores -->
+
+    <section class="section">
+      <h2 class="animated-slide">Sistema de Gestión de Proveedores</h2>
+
+      <!-- Formulario Proveedores -->
+      <div class="card">
+        <h3>Gestión de Proveedores</h3>
+        <form id="formProveedor">
+          <input type="hidden" id="proveedorId">
+          <div class="grid-two">
+            <div>
+              <label class="required">Razón Social:</label>
+              <input type="text" id="proveedorRazonSocial" required>
+              <label class="required">RUC:</label>
+              <input type="text" id="proveedorRuc" required pattern="[0-9]{11}">
+              <label class="required">Contacto:</label>
+              <input type="text" id="proveedorContacto" required>
+            </div>
+            <div>
+              <label class="required">Teléfono:</label>
+              <input type="text" id="proveedorTelefono" required>
+              <label class="required">Email:</label>
+              <input type="email" id="proveedorEmail" required>
+              <label class="required">Servicio:</label>
+              <input type="text" id="proveedorServicio" required>
+            </div>
+          </div>
+          <div style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="btnInsertarProveedor">➕ Insertar</button>
+            <button type="button" id="btnActualizarProveedor" style="display:none;">✏️ Actualizar</button>
+            <button type="button" id="btnCancelarEdicionProv" style="display:none;">❌ Cancelar</button>
+            <button type="button" id="btnLimpiarProveedor">🗑️ Limpiar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Búsqueda y Ordenamiento Proveedores -->
+      <div class="card">
+        <h3>Filtrar y Ordenar Proveedores</h3>
+        <div class="grid-two">
+          <div>
+            <label>Buscar por:</label>
+            <select id="criterioBusquedaProv">
+              <option value="razonSocial">Razón Social</option>
+              <option value="ruc">RUC</option>
+              <option value="servicio">Servicio</option>
+            </select>
+            <input type="text" id="valorBusquedaProv" placeholder="Texto a buscar..." style="margin-top:5px;">
+          </div>
+          <div>
+            <label>Ordenar por:</label>
+            <select id="criterioOrdenProv">
+              <option value="razonSocial">Razón Social</option>
+              <option value="fechaRegistro">Fecha Registro</option>
+            </select>
+            <select id="tipoOrdenProv" style="margin-top:5px;">
+              <option value="asc">Ascendente</option>
+              <option value="desc">Descendente</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:10px; display:flex; gap:10px;">
+          <button type="button" id="btnBuscarProveedores">🔍 Buscar</button>
+          <button type="button" id="btnOrdenarProveedores">📊 Ordenar</button>
+          <button type="button" id="btnMostrarTodosProv">📋 Mostrar Todos</button>
+        </div>
+      </div>
+
+      <!-- Lista de Proveedores -->
+      <div class="card">
+        <h3>Lista de Proveedores (<span id="totalProveedores">0</span>)</h3>
+        <div class="table-responsive">
+          <table id="tablaProveedores">
+            <thead>
+              <tr>
+                <th>Razón Social</th>
+                <th>RUC</th>
+                <th>Contacto</th>
+                <th>Servicio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoTablaProveedores">
+              <!-- Se llenará con JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          inicializarSistemaProveedores();
+      });
+
+      function inicializarSistemaProveedores() {
+          actualizarTablaProveedores();
+          
+          document.getElementById('btnInsertarProveedor').addEventListener('click', insertarProveedor);
+          document.getElementById('btnActualizarProveedor').addEventListener('click', actualizarProveedor);
+          document.getElementById('btnCancelarEdicionProv').addEventListener('click', cancelarEdicionProv);
+          document.getElementById('btnLimpiarProveedor').addEventListener('click', limpiarFormularioProveedor);
+          document.getElementById('btnBuscarProveedores').addEventListener('click', buscarProveedores);
+          document.getElementById('btnOrdenarProveedores').addEventListener('click', ordenarProveedores);
+          document.getElementById('btnMostrarTodosProv').addEventListener('click', mostrarTodosProveedores);
+      }
+
+      function insertarProveedor() {
+          const proveedor = {
+              razonSocial: document.getElementById('proveedorRazonSocial').value,
+              ruc: document.getElementById('proveedorRuc').value,
+              contacto: document.getElementById('proveedorContacto').value,
+              telefono: document.getElementById('proveedorTelefono').value,
+              email: document.getElementById('proveedorEmail').value,
+              servicio: document.getElementById('proveedorServicio').value,
+              estado: 'activo'
+          };
+
+          if (!proveedor.razonSocial || !proveedor.ruc || !proveedor.contacto) {
+              alert('Complete todos los campos requeridos');
+              return;
+          }
+
+          sistemaGestion.insertarProveedor(proveedor);
+          alert('✅ Proveedor registrado exitosamente');
+          limpiarFormularioProveedor();
+          actualizarTablaProveedores();
+      }
+
+      function buscarProveedores() {
+          const criterio = document.getElementById('criterioBusquedaProv').value;
+          const valor = document.getElementById('valorBusquedaProv').value;
+          
+          if (!valor) {
+              alert('Ingrese un valor para buscar');
+              return;
+          }
+
+          const resultados = sistemaGestion.buscarProveedor(criterio, valor);
+          mostrarProveedoresEnTabla(resultados);
+      }
+
+      function ordenarProveedores() {
+          const criterio = document.getElementById('criterioOrdenProv').value;
+          const orden = document.getElementById('tipoOrdenProv').value;
+          
+          const proveedoresOrdenados = sistemaGestion.ordenarProveedores(criterio, orden);
+          mostrarProveedoresEnTabla(proveedoresOrdenados);
+      }
+
+      function mostrarTodosProveedores() {
+          actualizarTablaProveedores();
+          document.getElementById('valorBusquedaProv').value = '';
+      }
+
+      function actualizarTablaProveedores() {
+          const proveedores = sistemaGestion.mostrarProveedores();
+          mostrarProveedoresEnTabla(proveedores);
+      }
+
+      function mostrarProveedoresEnTabla(proveedores) {
+          const tbody = document.getElementById('cuerpoTablaProveedores');
+          const total = document.getElementById('totalProveedores');
+          
+          total.textContent = proveedores.length;
+          
+          if (proveedores.length === 0) {
+              tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No hay proveedores registrados</td></tr>';
+              return;
+          }
+
+          let html = '';
+          proveedores.forEach(proveedor => {
+              html += `
+                  <tr>
+                      <td>${proveedor.razonSocial}</td>
+                      <td>${proveedor.ruc}</td>
+                      <td>${proveedor.contacto}</td>
+                      <td>${proveedor.servicio}</td>
+                      <td>${proveedor.estado}</td>
+                      <td>
+                          <button onclick="editarProveedor(${proveedor.id})" class="btn-like">✏️</button>
+                          <button onclick="eliminarProveedor(${proveedor.id})" class="btn-like">🗑️</button>
+                      </td>
+                  </tr>
+              `;
+          });
+          
+          tbody.innerHTML = html;
+      }
+
+      function editarProveedor(id) {
+          const proveedor = sistemaGestion.mostrarProveedores().find(p => p.id === id);
+          if (proveedor) {
+              document.getElementById('proveedorId').value = proveedor.id;
+              document.getElementById('proveedorRazonSocial').value = proveedor.razonSocial;
+              document.getElementById('proveedorRuc').value = proveedor.ruc;
+              document.getElementById('proveedorContacto').value = proveedor.contacto;
+              document.getElementById('proveedorTelefono').value = proveedor.telefono;
+              document.getElementById('proveedorEmail').value = proveedor.email;
+              document.getElementById('proveedorServicio').value = proveedor.servicio;
+              
+              document.getElementById('btnInsertarProveedor').style.display = 'none';
+              document.getElementById('btnActualizarProveedor').style.display = 'inline-block';
+              document.getElementById('btnCancelarEdicionProv').style.display = 'inline-block';
+          }
+      }
+
+      function actualizarProveedor() {
+          const id = parseInt(document.getElementById('proveedorId').value);
+          const nuevosDatos = {
+              razonSocial: document.getElementById('proveedorRazonSocial').value,
+              ruc: document.getElementById('proveedorRuc').value,
+              contacto: document.getElementById('proveedorContacto').value,
+              telefono: document.getElementById('proveedorTelefono').value,
+              email: document.getElementById('proveedorEmail').value,
+              servicio: document.getElementById('proveedorServicio').value
+          };
+
+          if (sistemaGestion.editarProveedor(id, nuevosDatos)) {
+              alert('✅ Proveedor actualizado exitosamente');
+              cancelarEdicionProv();
+              actualizarTablaProveedores();
+          }
+      }
+
+      function eliminarProveedor(id) {
+          if (confirm('¿Está seguro de eliminar este proveedor?')) {
+              if (sistemaGestion.eliminarProveedor(id)) {
+                  alert('✅ Proveedor eliminado exitosamente');
+                  actualizarTablaProveedores();
+              }
+          }
+      }
+
+      function cancelarEdicionProv() {
+          limpiarFormularioProveedor();
+          document.getElementById('btnInsertarProveedor').style.display = 'inline-block';
+          document.getElementById('btnActualizarProveedor').style.display = 'none';
+          document.getElementById('btnCancelarEdicionProv').style.display = 'none';
+      }
+
+      function limpiarFormularioProveedor() {
+          document.getElementById('formProveedor').reset();
+          document.getElementById('proveedorId').value = '';
+      }
+    </script>
+    
+  <footer>
+    <p>Servicios al Ciudadano</p>
+  </footer>
+</body>
+</html>

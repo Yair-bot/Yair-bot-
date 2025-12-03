@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Estadísticas Avanzadas - Estado e Instituciones</title>
+  <link rel="stylesheet" href="styles.css">
+   <script src="gestion.js"></script>
+</head>
+<body>
+<header>
+  <span class="logo">Estado &amp; Instituciones</span>
+  
+  <!-- Menú hamburguesa para móviles -->
+  <label for="menu-toggle" class="menu-button">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+  <input type="checkbox" id="menu-toggle">
+  
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="colegios.html">Colegios</a>
+    <a href="comisarias.html">Comisarías</a>
+    <a href="migraciones.html">Migraciones</a>
+    <a href="ministerios_municipalidades.html">Ministerios</a>
+    
+    <!-- Menú desplegable para Servicios -->
+    <div class="dropdown">
+      <button class="dropdown-btn">Servicios ▼</button>
+      <div class="dropdown-content">
+        <a href="servicios.html">Servicios Generales</a>
+        <a href="calculadora.html">Calculadora</a>
+        <a href="turnos.html" aria-current="page">Sistema de Turnos</a>
+        <a href="denuncias.html">Denuncias</a>
+      </div>
+    </div>
+    
+    <!-- Menú desplegable para Información -->
+    <div class="dropdown">
+      <button class="dropdown-btn">Información ▼</button>
+      <div class="dropdown-content">
+        <a href="noticias.html">Noticias</a>
+        <a href="estadisticas.html">Estadísticas</a>
+        <a href="estadisticas-avanzadas.html" aria-current="page">Estadísticas Av.</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+  <main class="container">
+    <section class="section">
+      <h2 class="animated-slide">Estadísticas Avanzadas de Instituciones</h2>
+      <p>Análisis de datos institucionales usando arreglos bidimensionales y procesamiento avanzado.</p>
+
+      <!-- Panel de control de estadísticas -->
+      <div class="card">
+        <h3>Configuración de Análisis</h3>
+        <div class="grid-two">
+          <div>
+            <label>Institución a analizar:</label>
+            <select id="institucionEstadistica">
+              <option value="todas">Todas las instituciones</option>
+              <option value="migraciones">Migraciones</option>
+              <option value="comisaria">Comisarías</option>
+              <option value="municipalidad">Municipalidades</option>
+              <option value="colegio">Colegios</option>
+            </select>
+          </div>
+          <div>
+            <label>Período de tiempo:</label>
+            <select id="periodoEstadistica">
+              <option value="2024">Año 2024</option>
+              <option value="2023">Año 2023</option>
+              <option value="2022">Año 2022</option>
+            </select>
+          </div>
+        </div>
+        
+        <div style="margin-top: 15px;">
+          <button id="btnGenerarEstadisticas" class="btn-like">📊 Generar Estadísticas</button>
+          <button id="btnExportarDatos" class="btn-like">📤 Exportar Datos</button>
+        </div>
+      </div>
+
+      <!-- Resultados de estadísticas -->
+      <div class="card">
+        <h3>Resultados del Análisis</h3>
+        <div id="resultadosEstadisticas">
+          <p>Seleccione una institución y haga clic en "Generar Estadísticas"</p>
+        </div>
+      </div>
+
+      <!-- Tabla de datos brutos -->
+      <div class="card">
+        <h3>Datos en Tiempo Real</h3>
+        <div class="table-responsive">
+          <table id="tablaDatosBrutos">
+            <thead>
+              <tr>
+                <th>Año</th>
+                <th>Institución</th>
+                <th>Trámites</th>
+                <th>Ingresos (S/)</th>
+                <th>Usuarios</th>
+                <th>Satisfacción</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoTablaDatos">
+              <!-- Se llenará con JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Ejemplos de arreglos bidimensionales -->
+      <div class="card">
+        <div class="grid-two">
+        <div style="margin-top: 15px;">
+          <h4>Procesamiento Avanzado</h4>
+          <button id="btnEjemploProcesamiento" class="btn-like">Procesar Datos</button>
+          <div id="resultadoProcesamiento"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+    
+
+    <!-- NUEVO SISTEMA: Panel de Administración General -->
+
+    <section class="section">
+      <h2 class="animated-slide">Panel de Administración General</h2>
+
+      <!-- Resumen General del Sistema -->
+      <div class="card">
+        <h3>📊 Resumen General del Sistema</h3>
+        <div id="resumenGeneral" class="grid">
+          <!-- Se llenará con JavaScript -->
+        </div>
+      </div>
+
+      <!-- Operaciones Avanzadas CRUD -->
+      <div class="card">
+        <h3>🔄 Operaciones Avanzadas</h3>
+        
+        <!-- Búsqueda Global -->
+        <div class="grid-two">
+          <div>
+            <h4>🔍 Búsqueda Global</h4>
+            <select id="sistemaBusquedaGlobal">
+              <option value="clientes">Clientes/Afiliados</option>
+              <option value="proveedores">Proveedores</option>
+              <option value="servicios">Servicios</option>
+              <option value="inventario">Inventario</option>
+            </select>
+            <input type="text" id="valorBusquedaGlobal" placeholder="Texto a buscar..." style="margin-top:5px; width:100%;">
+            <button type="button" id="btnBusquedaGlobal" style="margin-top:10px; width:100%;">Buscar en Todo el Sistema</button>
+          </div>
+          <div>
+            <h4>📈 Ordenamiento Masivo</h4>
+            <select id="sistemaOrdenamiento">
+              <option value="clientes">Clientes</option>
+              <option value="proveedores">Proveedores</option>
+              <option value="servicios">Servicios</option>
+              <option value="inventario">Inventario</option>
+            </select>
+            <select id="criterioOrdenGlobal" style="margin-top:5px; width:100%;">
+              <option value="nombre">Nombre</option>
+              <option value="fechaRegistro">Fecha</option>
+              <option value="precio">Precio</option>
+              <option value="cantidad">Cantidad</option>
+            </select>
+            <button type="button" id="btnOrdenarGlobal" style="margin-top:10px; width:100%;">Aplicar Ordenamiento</button>
+          </div>
+        </div>
+
+        <!-- Operaciones por Lotes -->
+        <div style="margin-top:20px;">
+          <h4>📦 Operaciones por Lotes</h4>
+          <div class="grid-three">
+            <button type="button" id="btnExportarTodo" class="btn-like">📤 Exportar Todos los Datos</button>
+            <button type="button" id="btnEstadisticasCompletas" class="btn-like">📊 Generar Reporte Completo</button>
+            <button type="button" id="btnLimpiarSistema" class="btn-like" style="background:#ff4444; color:white;">⚠️ Limpiar Sistema</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultados de Búsqueda Global -->
+      <div class="card">
+        <h3>🔎 Resultados de Búsqueda Global</h3>
+        <div id="resultadosBusquedaGlobal">
+          <p>Realice una búsqueda para ver los resultados</p>
+        </div>
+      </div>
+
+      <!-- Tablas Consolidadas -->
+      <div class="card">
+        <h3>📋 Vista Consolidada de Datos</h3>
+        <div class="tabs">
+          <button class="tab-button active" onclick="abrirTab(event, 'tabClientes')">👥 Clientes</button>
+          <button class="tab-button" onclick="abrirTab(event, 'tabProveedores')">🏢 Proveedores</button>
+          <button class="tab-button" onclick="abrirTab(event, 'tabServicios')">🛠️ Servicios</button>
+          <button class="tab-button" onclick="abrirTab(event, 'tabInventario')">📦 Inventario</button>
+        </div>
+
+        <div id="tabClientes" class="tab-content active">
+          <h4>Clientes y Afiliados</h4>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>DNI</th>
+                  <th>Email</th>
+                  <th>Tipo</th>
+                  <th>Fecha Registro</th>
+                </tr>
+              </thead>
+              <tbody id="tablaConsolidadaClientes">
+                <!-- Se llenará con JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tabProveedores" class="tab-content">
+          <h4>Proveedores</h4>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Razón Social</th>
+                  <th>RUC</th>
+                  <th>Contacto</th>
+                  <th>Servicio</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tablaConsolidadaProveedores">
+                <!-- Se llenará con JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tabServicios" class="tab-content">
+          <h4>Servicios</h4>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                  <th>Duración</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tablaConsolidadaServicios">
+                <!-- Se llenará con JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="tabInventario" class="tab-content">
+          <h4>Inventario</h4>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Categoría</th>
+                  <th>Cantidad</th>
+                  <th>Precio</th>
+                  <th>Valor Total</th>
+                </tr>
+              </thead>
+              <tbody id="tablaConsolidadaInventario">
+                <!-- Se llenará con JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .tabs {
+        display: flex;
+        border-bottom: 2px solid #0b3d91;
+        margin-bottom: 15px;
+      }
+      .tab-button {
+        padding: 10px 20px;
+        background: #f5f7fb;
+        border: none;
+        border-bottom: 3px solid transparent;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .tab-button:hover {
+        background: #e0e8ff;
+      }
+      .tab-button.active {
+        background: #0b3d91;
+        color: white;
+        border-bottom: 3px solid #e94e1b;
+      }
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      .grid-three {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+      }
+    </style>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          inicializarPanelAdministracion();
+      });
+
+      function inicializarPanelAdministracion() {
+          actualizarResumenGeneral();
+          actualizarTablasConsolidadas();
+          
+          document.getElementById('btnBusquedaGlobal').addEventListener('click', busquedaGlobal);
+          document.getElementById('btnOrdenarGlobal').addEventListener('click', ordenamientoGlobal);
+          document.getElementById('btnExportarTodo').addEventListener('click', exportarTodosDatos);
+          document.getElementById('btnEstadisticasCompletas').addEventListener('click', generarReporteCompleto);
+          document.getElementById('btnLimpiarSistema').addEventListener('click', limpiarSistema);
+      }
+
+      function actualizarResumenGeneral() {
+          const resumen = document.getElementById('resumenGeneral');
+          const clientes = sistemaGestion.mostrarClientes();
+          const proveedores = sistemaGestion.mostrarProveedores();
+          const servicios = sistemaGestion.mostrarServicios();
+          const inventario = sistemaGestion.mostrarInventario();
+          
+          const valorTotalInventario = inventario.reduce((sum, item) => sum + (item.cantidad * item.precio), 0);
+          const precioPromedioServicios = servicios.length > 0 ? 
+              servicios.reduce((sum, s) => sum + s.precio, 0) / servicios.length : 0;
+
+          resumen.innerHTML = `
+            <div class="card">
+                <h4>👥 Clientes</h4>
+                <p><strong>Total:</strong> ${clientes.length}</p>
+                <p><strong>Afiliados:</strong> ${clientes.filter(c => c.tipo === 'afiliado').length}</p>
+                <p><strong>Estudiantes:</strong> ${clientes.filter(c => c.tipo === 'estudiante').length}</p>
+            </div>
+            <div class="card">
+                <h4>🏢 Proveedores</h4>
+                <p><strong>Total:</strong> ${proveedores.length}</p>
+                <p><strong>Activos:</strong> ${proveedores.filter(p => p.estado === 'activo').length}</p>
+                <p><strong>Servicios Únicos:</strong> ${[...new Set(proveedores.map(p => p.servicio))].length}</p>
+            </div>
+            <div class="card">
+                <h4>🛠️ Servicios</h4>
+                <p><strong>Total:</strong> ${servicios.length}</p>
+                <p><strong>Activos:</strong> ${servicios.filter(s => s.estado === 'activo').length}</p>
+                <p><strong>Precio Promedio:</strong> S/ ${precioPromedioServicios.toFixed(2)}</p>
+            </div>
+            <div class="card">
+                <h4>📦 Inventario</h4>
+                <p><strong>Items:</strong> ${inventario.length}</p>
+                <p><strong>Valor Total:</strong> S/ ${valorTotalInventario.toFixed(2)}</p>
+                <p><strong>Categorías:</strong> ${[...new Set(inventario.map(i => i.categoria))].length}</p>
+            </div>
+          `;
+      }
+
+      function actualizarTablasConsolidadas() {
+          // Actualizar tabla de clientes
+          const clientes = sistemaGestion.ordenarClientes('nombre', 'asc');
+          let htmlClientes = '';
+          clientes.forEach(cliente => {
+              htmlClientes += `
+                  <tr>
+                      <td>${cliente.nombre}</td>
+                      <td>${cliente.dni}</td>
+                      <td>${cliente.email}</td>
+                      <td>${cliente.tipo}</td>
+                      <td>${cliente.fechaRegistro}</td>
+                  </tr>
+              `;
+          });
+          document.getElementById('tablaConsolidadaClientes').innerHTML = htmlClientes || '<tr><td colspan="5">No hay clientes</td></tr>';
+
+          // Actualizar tabla de proveedores
+          const proveedores = sistemaGestion.ordenarProveedores('razonSocial', 'asc');
+          let htmlProveedores = '';
+          proveedores.forEach(proveedor => {
+              htmlProveedores += `
+                  <tr>
+                      <td>${proveedor.razonSocial}</td>
+                      <td>${proveedor.ruc}</td>
+                      <td>${proveedor.contacto}</td>
+                      <td>${proveedor.servicio}</td>
+                      <td>${proveedor.estado}</td>
+                  </tr>
+              `;
+          });
+          document.getElementById('tablaConsolidadaProveedores').innerHTML = htmlProveedores || '<tr><td colspan="5">No hay proveedores</td></tr>';
+
+          // Actualizar tabla de servicios
+          const servicios = sistemaGestion.ordenarServicios('nombre', 'asc');
+          let htmlServicios = '';
+          servicios.forEach(servicio => {
+              htmlServicios += `
+                  <tr>
+                      <td>${servicio.nombre}</td>
+                      <td>${servicio.categoria}</td>
+                      <td>S/ ${servicio.precio.toFixed(2)}</td>
+                      <td>${servicio.duracion}</td>
+                      <td>${servicio.estado}</td>
+                  </tr>
+              `;
+          });
+          document.getElementById('tablaConsolidadaServicios').innerHTML = htmlServicios || '<tr><td colspan="5">No hay servicios</td></tr>';
+
+          // Actualizar tabla de inventario
+          const inventario = sistemaGestion.ordenarInventario('nombre', 'asc');
+          let htmlInventario = '';
+          inventario.forEach(item => {
+              const valorTotal = item.cantidad * item.precio;
+              htmlInventario += `
+                  <tr>
+                      <td>${item.nombre}</td>
+                      <td>${item.categoria}</td>
+                      <td>${item.cantidad}</td>
+                      <td>S/ ${item.precio.toFixed(2)}</td>
+                      <td><strong>S/ ${valorTotal.toFixed(2)}</strong></td>
+                  </tr>
+              `;
+          });
+          document.getElementById('tablaConsolidadaInventario').innerHTML = htmlInventario || '<tr><td colspan="5">No hay inventario</td></tr>';
+      }
+
+      function busquedaGlobal() {
+          const sistema = document.getElementById('sistemaBusquedaGlobal').value;
+          const valor = document.getElementById('valorBusquedaGlobal').value;
+          
+          if (!valor) {
+              alert('Ingrese un valor para buscar');
+              return;
+          }
+
+          let resultados = [];
+          let titulo = '';
+
+          switch(sistema) {
+              case 'clientes':
+                  resultados = sistemaGestion.buscarCliente('nombre', valor);
+                  titulo = 'Clientes';
+                  break;
+              case 'proveedores':
+                  resultados = sistemaGestion.buscarProveedor('razonSocial', valor);
+                  titulo = 'Proveedores';
+                  break;
+              case 'servicios':
+                  resultados = sistemaGestion.buscarServicio('nombre', valor);
+                  titulo = 'Servicios';
+                  break;
+              case 'inventario':
+                  resultados = sistemaGestion.buscarItemInventario('nombre', valor);
+                  titulo = 'Inventario';
+                  break;
+          }
+
+          mostrarResultadosBusqueda(resultados, titulo);
+      }
+
+      function ordenamientoGlobal() {
+          const sistema = document.getElementById('sistemaOrdenamiento').value;
+          const criterio = document.getElementById('criterioOrdenGlobal').value;
+          
+          let resultados = [];
+          let titulo = '';
+
+          switch(sistema) {
+              case 'clientes':
+                  resultados = sistemaGestion.ordenarClientes(criterio, 'asc');
+                  titulo = 'Clientes Ordenados';
+                  break;
+              case 'proveedores':
+                  resultados = sistemaGestion.ordenarProveedores(criterio, 'asc');
+                  titulo = 'Proveedores Ordenados';
+                  break;
+              case 'servicios':
+                  resultados = sistemaGestion.ordenarServicios(criterio, 'asc');
+                  titulo = 'Servicios Ordenados';
+                  break;
+              case 'inventario':
+                  resultados = sistemaGestion.ordenarInventario(criterio, 'asc');
+                  titulo = 'Inventario Ordenado';
+                  break;
+          }
+
+          mostrarResultadosBusqueda(resultados, titulo);
+      }
+
+      function mostrarResultadosBusqueda(resultados, titulo) {
+          const contenedor = document.getElementById('resultadosBusquedaGlobal');
+          
+          if (resultados.length === 0) {
+              contenedor.innerHTML = `<p>No se encontraron resultados para "${titulo}"</p>`;
+              return;
+          }
+
+          let html = `<h4>${titulo} (${resultados.length} resultados)</h4>`;
+          
+          // Mostrar primeros 5 resultados como ejemplo
+          resultados.slice(0, 5).forEach(item => {
+              html += `<div style="padding:8px; border-bottom:1px solid #eee;">`;
+              if (item.nombre) html += `<strong>${item.nombre}</strong> - ${item.email || item.categoria || ''}`;
+              if (item.razonSocial) html += `<strong>${item.razonSocial}</strong> - ${item.servicio}`;
+              html += `</div>`;
+          });
+
+          if (resultados.length > 5) {
+              html += `<p><em>... y ${resultados.length - 5} resultados más</em></p>`;
+          }
+
+          contenedor.innerHTML = html;
+      }
+
+      function exportarTodosDatos() {
+          const datos = {
+              clientes: sistemaGestion.mostrarClientes(),
+              proveedores: sistemaGestion.mostrarProveedores(),
+              servicios: sistemaGestion.mostrarServicios(),
+              inventario: sistemaGestion.mostrarInventario(),
+              fechaExportacion: new Date().toLocaleString()
+          };
+
+          const blob = new Blob([JSON.stringify(datos, null, 2)], { type: 'application/json' });
+          const url = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `backup_sistema_${new Date().toISOString().split('T')[0]}.json`;
+          a.click();
+          
+          alert('✅ Todos los datos exportados exitosamente');
+      }
+
+      function generarReporteCompleto() {
+          const clientes = sistemaGestion.mostrarClientes();
+          const proveedores = sistemaGestion.mostrarProveedores();
+          const servicios = sistemaGestion.mostrarServicios();
+          const inventario = sistemaGestion.mostrarInventario();
+
+          let reporte = `REPORTE COMPLETO DEL SISTEMA\n`;
+          reporte += `Generado: ${new Date().toLocaleString()}\n\n`;
+          
+          reporte += `=== CLIENTES (${clientes.length}) ===\n`;
+          clientes.forEach(c => {
+              reporte += `- ${c.nombre} (${c.dni}) - ${c.tipo}\n`;
+          });
+
+          reporte += `\n=== PROVEEDORES (${proveedores.length}) ===\n`;
+          proveedores.forEach(p => {
+              reporte += `- ${p.razonSocial} (${p.ruc}) - ${p.servicio}\n`;
+          });
+
+          reporte += `\n=== SERVICIOS (${servicios.length}) ===\n`;
+          servicios.forEach(s => {
+              reporte += `- ${s.nombre} - S/ ${s.precio} - ${s.estado}\n`;
+          });
+
+          reporte += `\n=== INVENTARIO (${inventario.length}) ===\n`;
+          const valorTotal = inventario.reduce((sum, i) => sum + (i.cantidad * i.precio), 0);
+          reporte += `Valor total del inventario: S/ ${valorTotal.toFixed(2)}\n`;
+
+          alert('📊 Reporte generado en consola');
+          console.log(reporte);
+      }
+
+      function limpiarSistema() {
+          if (confirm('⚠️ ¿ESTÁ SEGURO? Esto eliminará todos los datos del sistema.')) {
+              if (confirm('🚨 ESTA ACCIÓN NO SE PUEDE DESHACER. ¿Continuar?')) {
+                  localStorage.clear();
+                  alert('✅ Sistema limpiado. Recargue la página.');
+                  location.reload();
+              }
+          }
+      }
+
+      // Funciones para pestañas
+      function abrirTab(evt, tabName) {
+          const tabcontent = document.getElementsByClassName("tab-content");
+          for (let i = 0; i < tabcontent.length; i++) {
+              tabcontent[i].classList.remove("active");
+          }
+          
+          const tabbuttons = document.getElementsByClassName("tab-button");
+          for (let i = 0; i < tabbuttons.length; i++) {
+              tabbuttons[i].classList.remove("active");
+          }
+          
+          document.getElementById(tabName).classList.add("active");
+          evt.currentTarget.classList.add("active");
+      }
+    </script>
+
+  <footer>
+    <p>Estadísticas Avanzadas - Estado Peruano</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
